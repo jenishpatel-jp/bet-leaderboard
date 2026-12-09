@@ -79,14 +79,14 @@ function formatRoundLabel(value: string): string {
 
 const LineGraph = ({ chartData }: LineGraphProps) => {
     return (
-        <Card className="lg:w-3/4 bg-background border-2 p-2 m-2">
+        <Card className="w-full lg:w-3/4 m-2 gap-0 rounded-sm border-0 bg-card p-0 shadow-sb-card ring-0">
 
-            <CardHeader className="text-white">
-                <CardTitle>Aggregated profit by round</CardTitle>
-                <CardDescription className="text-white">Running betting profit throughout the 2026 AFL season</CardDescription>
+            <CardHeader className="rounded-t-sm bg-(image:--sb-grad-header) px-4 py-3 text-white">
+                <CardTitle className="text-sm font-bold text-white">Aggregated profit by round</CardTitle>
+                <CardDescription className="text-xs text-white/80">Running betting profit throughout the 2026 AFL season</CardDescription>
             </CardHeader>
 
-            <CardContent>
+            <CardContent className="p-4">
 
                 <ChartContainer 
                     config={chartConfig}
@@ -106,13 +106,13 @@ const LineGraph = ({ chartData }: LineGraphProps) => {
                     <ChartGlowDefs />
 
 
-                    <CartesianGrid vertical={false} />
+                    <CartesianGrid vertical={false} stroke="var(--sb-divider)" />
 
                     <XAxis
                     dataKey="round"
                     tick={{
-                      fill:"white",
-                      fontSize: 12
+                      fill: "var(--sb-grey-text)",
+                      fontSize: 11
                     }}
                     tickLine={false}
                     axisLine={false}
@@ -127,14 +127,14 @@ const LineGraph = ({ chartData }: LineGraphProps) => {
                     tickMargin={8}
                     tickFormatter={(value) => `$${value}`}
                     tick={{
-                      fill: "white",
-                      fontSize: "12"
+                      fill: "var(--sb-grey-text)",
+                      fontSize: 11
                     }}
                     />
 
                     <ReferenceLine
                         y={0}
-                        stroke="var(--muted-foreground)"
+                        stroke="var(--sb-grey-mid)"
                         strokeDasharray="3 3"
                         />
 
@@ -142,19 +142,19 @@ const LineGraph = ({ chartData }: LineGraphProps) => {
                         cursor={false} 
                         content={
                         <ChartTooltipContent 
-                            labelClassName="text-white"
+                            labelClassName="text-foreground"
                               formatter={(value, name) => {
                                 const playerKey = name as keyof typeof chartConfig;
                                 const player = chartConfig[playerKey];
 
                                 return (
                                   <div className="flex min-w-32.5 items-center justify-between gap-4">
-                                    <span className="text-white">
+                                    <span className="text-foreground">
                                       {player?.label}
                                     </span>
 
                                     <span
-                                      className="font-mono font-medium"
+                                      className="font-bold tabular-nums"
                                       style={{
                                         color: `var(--color-${playerKey})`,
                                       }}
@@ -171,14 +171,14 @@ const LineGraph = ({ chartData }: LineGraphProps) => {
                     <ChartLegend 
                       content={
                         <ChartLegendContent 
-                          className="text-white"
+                          className="text-foreground"
                         />} />
 
                     <Line
                         dataKey="shawry"
                         type="monotone"
                         stroke="var(--color-shawry)"
-                        strokeWidth={2}
+                        strokeWidth={2.5}
                         dot={false}
                         filter="url(#shawryGlow)"
                         />
@@ -186,7 +186,7 @@ const LineGraph = ({ chartData }: LineGraphProps) => {
                         dataKey="jp"
                         type="monotone"
                         stroke="var(--color-jp)"
-                        strokeWidth={2}
+                        strokeWidth={2.5}
                         dot={false}
                         filter="url(#jpGlow)"
                     />
@@ -194,9 +194,9 @@ const LineGraph = ({ chartData }: LineGraphProps) => {
                         dataKey="shaz"
                         type="monotone"
                         stroke="var(--color-shaz)"
-                        strokeWidth={2}
+                        strokeWidth={2.5}
                         dot={false}
-                        filter="url(#shawryGlow)"
+                        filter="url(#shazGlow)"
                     />
                 </LineChart>
                 </ChartContainer>

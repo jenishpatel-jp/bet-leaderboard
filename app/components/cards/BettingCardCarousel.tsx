@@ -83,8 +83,8 @@ const BettingCardCarousel = ({
 
       {api && ( 
         <> 
-            <CarouselPrevious className="hidden lg:flex lg:-left-12 text-white" /> 
-            <CarouselNext className="hidden lg:flex lg:-right-12 text-white" /> 
+            <CarouselPrevious className="hidden lg:flex lg:-left-12 border-0 bg-white text-sb-blue shadow-sb-float hover:bg-sb-odds-bg" /> 
+            <CarouselNext className="hidden lg:flex lg:-right-12 border-0 bg-white text-sb-blue shadow-sb-float hover:bg-sb-odds-bg" /> 
         </> )}
     </Carousel>
   );

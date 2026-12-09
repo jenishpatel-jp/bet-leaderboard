@@ -13,9 +13,35 @@
   --color-jp: var(--jp);
   --color-shaz: var(--shaz);
 
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  /* Sportsbet utilities: bg-sb-blue, text-sb-navy-text, font-display, shadow-sb-card ... */
+  --color-sb-blue: var(--sb-blue);
+  --color-sb-blue-bright: var(--sb-blue-bright);
+  --color-sb-blue-link: var(--sb-blue-link);
+  --color-sb-navy-search: var(--sb-navy-search);
+  --color-sb-navy: var(--sb-navy);
+  --color-sb-navy-text: var(--sb-navy-text);
+  --color-sb-yellow: var(--sb-yellow);
+  --color-sb-amber: var(--sb-amber);
+  --color-sb-green: var(--sb-green);
+  --color-sb-red: var(--sb-red);
+  --color-sb-ink: var(--sb-ink);
+  --color-sb-grey-text: var(--sb-grey-text);
+  --color-sb-grey-mid: var(--sb-grey-mid);
+  --color-sb-divider: var(--sb-divider);
+  --color-sb-page: var(--sb-page);
+  --color-sb-surface: var(--sb-surface);
+  --color-sb-odds-bg: var(--sb-odds-bg);
+  --color-sb-odds-border: var(--sb-odds-border);
+  --shadow-sb-hairline: var(--sb-sh-hairline);
+  --shadow-sb-raised: var(--sb-sh-raised);
+  --shadow-sb-card: var(--sb-sh-card);
+  --shadow-sb-float: var(--sb-sh-float);
+  --radius-sb-pill: 52px;
+
+  --font-sans: var(--font-roboto), sans-serif;
+  --font-display: var(--font-titillium), sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --font-heading: var(--font-roboto), sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -55,78 +81,71 @@
 }
 
 :root {
-  --background: #050505;
-  --foreground: #FFB86B;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: #FF5CA8;
-  --chart-2: #00F0FF;
-  --chart-3: #BC6CFF;
-  --chart-4: #FFB86B;
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --shawry: #FF5CA8;
-  --jp: #00F0FF;
-  --shaz: #BC6CFF;
-}
+  /* ---- Sportsbet brand tokens (unofficial, measured from sportsbet.com.au) ---- */
+  --sb-blue: #0067AB;
+  --sb-blue-bright: #0077CC;
+  --sb-blue-link: #00549E;
+  --sb-navy-search: #003266;
+  --sb-navy: #142841;
+  --sb-navy-text: #0A375C;
+  --sb-yellow: #FAD701;
+  --sb-amber: #FAA71C;
+  --sb-green: #4AA331;
+  --sb-red: #B92722;
+  --sb-ink: #111111;
+  --sb-grey-text: #686B70;
+  --sb-grey-mid: #B9C0CA;
+  --sb-divider: #E5E8ED;
+  --sb-page: #F0F1F2;
+  --sb-surface: #FFFFFF;
+  --sb-odds-bg: #EDF3F7;
+  --sb-odds-border: #B8CDE0;
+  --sb-grad-header: linear-gradient(to right, #0077CC, #142841);
+  --sb-grad-betslip: linear-gradient(#FAD701, #FAA71C);
+  --sb-grad-promo: linear-gradient(#00549E, #1C75BC);
+  --sb-sh-hairline: 0 1px 0 rgba(17, 17, 17, 0.2);
+  --sb-sh-raised: 0 2px 2px rgba(0, 0, 0, 0.2);
+  --sb-sh-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --sb-sh-float: 0 1px 7px rgba(0, 0, 0, 0.4);
 
-.dark {
-  --background: #050505;
-  --foreground: #FFB86B;
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: #FF5CA8;
-  --chart-2: #00F0FF;
-  --chart-3: #BC6CFF;
-  --chart-4: #FFB86B;
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-  --shawry: #FF5CA8;
-  --jp: #00F0FF;
-  --shaz: #BC6CFF;
+  /* ---- shadcn roles mapped onto Sportsbet tokens ---- */
+  --background: var(--sb-page);
+  --foreground: var(--sb-ink);
+  --card: var(--sb-surface);
+  --card-foreground: var(--sb-ink);
+  --popover: var(--sb-surface);
+  --popover-foreground: var(--sb-ink);
+  --primary: var(--sb-blue);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--sb-page);
+  --secondary-foreground: var(--sb-ink);
+  --muted: var(--sb-page);
+  --muted-foreground: var(--sb-grey-text);
+  --accent: var(--sb-odds-bg);
+  --accent-foreground: var(--sb-navy-text);
+  --destructive: var(--sb-red);
+  --border: var(--sb-divider);
+  --input: var(--sb-divider);
+  --ring: var(--sb-blue);
+  --chart-1: var(--sb-blue-bright);
+  --chart-2: var(--sb-amber);
+  --chart-3: var(--sb-navy);
+  --chart-4: var(--sb-blue);
+  --chart-5: var(--sb-odds-border);
+  --radius: 0.25rem;
+  --sidebar: var(--sb-surface);
+  --sidebar-foreground: var(--sb-ink);
+  --sidebar-primary: var(--sb-blue);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: var(--sb-odds-bg);
+  --sidebar-accent-foreground: var(--sb-navy-text);
+  --sidebar-border: var(--sb-divider);
+  --sidebar-ring: var(--sb-blue);
+
+  /* Player colours: blues as main series, yellow/amber as the single highlight */
+  --shawry: var(--sb-blue-bright);
+  --jp: var(--sb-amber);
+  --shaz: var(--sb-navy);
 }
 
 @layer base {
@@ -135,6 +154,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 14px;
   }
   html {
     @apply font-sans;

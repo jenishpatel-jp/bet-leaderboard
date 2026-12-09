@@ -27,26 +27,41 @@ export default async function Home(  ) {
 
 
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-white font-sans dark:bg-black">
-      <main className="flex flex-1 w-full flex-col justify-center items-center bg-background dark:bg-black border-2">
-        
-        <h1 className="text-5xl font-bold text-center p-2 m-2 text-white">Betting Leaderboard</h1>
-        
+    <div className="flex flex-1 flex-col bg-background font-sans">
+      {/* Global header */}
+      <header className="sticky top-0 z-30 flex h-14 w-full items-center bg-sb-blue px-4 shadow-sb-raised">
+        <span className="font-display text-lg font-black uppercase italic tracking-wide text-white">
+          AFL Bet Leaderboard
+        </span>
+      </header>
+
+      <main className="flex w-full flex-1 flex-col items-center">
+
+        {/* Hero */}
+        <section className="w-full bg-(image:--sb-grad-header) px-6 py-10 text-center">
+          <p className="font-display text-sm font-black uppercase italic tracking-wider text-sb-yellow">
+            2026 AFL Season
+          </p>
+          <h1 className="font-display text-4xl font-black uppercase italic text-white md:text-5xl">
+            Betting Leaderboard
+          </h1>
+        </section>
+
         {/* Line Graph Section */}
-        <section className="flex w-full h-screen bg-background items-center justify-center ">
+        <section className="flex w-full min-h-screen items-center justify-center px-6 py-12">
           <LineGraph chartData={roundProfitData} />
         </section>
         
         {/* Betting Card Section */}
-        <section className="flex min-h-screen w-full items-center justify-center overflow-hidden bg-background px-6 py-12">
+        <section className="flex min-h-screen w-full items-center justify-center overflow-hidden px-6 py-12">
           <BettingCardCarousel cards={bettingCards} />
         </section>
 
-        <section className="flex min-h-screen w-full items-center justify-center bg-background px-6 py-12">
+        <section className="flex min-h-screen w-full items-center justify-center px-6 py-12">
           <BarGraph chartData={barGraphData} />
         </section>
 
-        <section className="flex min-h-screen w-full items-center justify-center bg-background px-6 py-12">
+        <section className="flex min-h-screen w-full items-center justify-center px-6 py-12">
           <BarGraphWithLabels
             chartData={balanceBarGraphData}
           />

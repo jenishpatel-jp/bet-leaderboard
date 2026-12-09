@@ -48,9 +48,9 @@ export const description = "A horizontal bar chart"
 
 const PodiumGraph = ({ chartData }: PodiumGraphProps) => {
     return (
-        <Card className="w-1/4 m-2 p-4 bg-black border-2">
+        <Card className="w-1/4 m-2 rounded-sm border-0 bg-card p-4 shadow-sb-card ring-0">
             <CardHeader>
-                <CardTitle className="text-white">Total Profit</CardTitle>
+                <CardTitle className="font-bold text-sb-navy-text">Total Profit</CardTitle>
                 <CardDescription>AFL Betting 2026</CardDescription>
             </CardHeader>
             <CardContent>

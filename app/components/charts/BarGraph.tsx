@@ -85,18 +85,18 @@ function formatCurrency(value: number): string {
 
 const BarGraph = ({ chartData }: BarGraphProps) => {
   return (
-    <Card className="lg:w-3/4 bg-background border-2 p-2 m-2">
-      <CardHeader>
-        <CardTitle className="text-white">
+    <Card className="w-full lg:w-3/4 m-2 gap-0 rounded-sm border-0 bg-card p-0 shadow-sb-card ring-0">
+      <CardHeader className="rounded-t-sm bg-(image:--sb-grad-header) px-4 py-3 text-white">
+        <CardTitle className="text-sm font-bold text-white">
           Return and account balance by round
         </CardTitle>
 
-        <CardDescription>
+        <CardDescription className="text-xs text-white/80">
           Individual round returns
         </CardDescription>
       </CardHeader>
 
-      <CardContent>
+      <CardContent className="p-4">
         <ChartContainer
           config={chartConfig}
           className="min-h-100 w-full"
@@ -111,7 +111,7 @@ const BarGraph = ({ chartData }: BarGraphProps) => {
               left: 12,
             }}
           >
-            <CartesianGrid vertical={false} />
+            <CartesianGrid vertical={false} stroke="var(--sb-divider)" />
             <ChartGlowDefs />
 
             <XAxis
@@ -122,8 +122,8 @@ const BarGraph = ({ chartData }: BarGraphProps) => {
               minTickGap={16}
               tickFormatter={formatRoundLabel}
               tick={{
-                      fill:"white",
-                      fontSize: 12
+                      fill: "var(--sb-grey-text)",
+                      fontSize: 11
                     }}
             />
 
@@ -139,15 +139,15 @@ const BarGraph = ({ chartData }: BarGraphProps) => {
               }
               tick=
               {{
-                fill:"white",
-                fontSize: 12
+                fill: "var(--sb-grey-text)",
+                fontSize: 11
             }}
             />
 
             <ReferenceLine
               yAxisId="return"
               y={0}
-              stroke="var(--muted-foreground)"
+              stroke="var(--sb-grey-mid)"
               strokeDasharray="3 3"
             />
 
@@ -155,19 +155,19 @@ const BarGraph = ({ chartData }: BarGraphProps) => {
                 cursor={false} 
                 content={
                 <ChartTooltipContent 
-                    labelClassName="text-white"
+                    labelClassName="text-foreground"
                       formatter={(value, name) => {
                         const playerKey = name as keyof typeof chartConfig;
                         const player = chartConfig[playerKey];
 
                         return (
                           <div className="flex min-w-32.5 items-center justify-between gap-4">
-                            <span className="text-white">
+                            <span className="text-foreground">
                               {player?.label}
                             </span>
 
                             <span
-                              className="font-mono font-medium"
+                              className="font-bold tabular-nums"
                               style={{
                                 color: `var(--color-${playerKey})`,
                               }}
@@ -183,7 +183,7 @@ const BarGraph = ({ chartData }: BarGraphProps) => {
 
             <ChartLegend
               content={<ChartLegendContent />}
-              className="text-white"
+              className="text-foreground"
             />
 
             <Bar

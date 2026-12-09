@@ -18,38 +18,21 @@ type Metric = {
     player: BettingCardData["players"][number]
   ) => string | number;
   className?: string;
+  getValueClassName?: (
+    player: BettingCardData["players"][number]
+  ) => string;
 };
 
 
-const PLAYER_STYLES: Record<
-  string,
-  {
-    text: string;
-    background: string;
-    border: string;
-  }
-> = {
-  Shawry: {
-    text: "text-shawry",
-    background: "bg-cyan-500/10",
-    border: "border-cyan-400/40",
-  },
-  JP: {
-    text: "text-jp",
-    background: "bg-yellow-500/10",
-    border: "border-yellow-400/40",
-  },
-  Shaz: {
-    text: "text-shaz",
-    background: "bg-pink-500/10",
-    border: "border-pink-400/40",
-  },
+// Player identity chips. Amber carries ink text (yellow is never used as text on white).
+const PLAYER_STYLES: Record<string, { chip: string }> = {
+  Shawry: { chip: "bg-shawry text-white" },
+  JP: { chip: "bg-jp text-sb-ink" },
+  Shaz: { chip: "bg-shaz text-white" },
 };
 
 const DEFAULT_PLAYER_STYLE = {
-  text: "text-foreground",
-  background: "bg-muted/20",
-  border: "border-border",
+  chip: "bg-sb-page text-sb-ink",
 };
 
 const getPlayerStyle = (playerName: string) => {
@@ -79,6 +62,8 @@ const METRICS: Metric[] = [
   {
     label: "Profit",
     className: "text-xl font-extrabold",
+    getValueClassName: (player) =>
+      player.profit < 0 ? "text-sb-red" : "text-sb-green",
     getValue: (player) => {
       const formattedProfit = Math.abs(player.profit).toFixed(2);
 
@@ -94,69 +79,58 @@ const METRICS: Metric[] = [
 const BettingCard = ({ card } : BettingCardProps) => {
     
     return (
-        <Card className="w-full rounded-3xl border-2 bg-background text-white">
+        <Card className="w-full gap-0 rounded-sm border-0 bg-card p-0 text-foreground shadow-sb-card ring-0">
 
-            <CardHeader>
-                <CardTitle className="text-center text-3xl">
+            <CardHeader className="rounded-t-sm bg-(image:--sb-grad-header) px-4 py-3">
+                <CardTitle className="text-center text-base font-bold text-white">
                     {card.title}
                 </CardTitle>
-                <CardDescription className="text-center">
-                    {card.description}    
+                <CardDescription className="text-center text-xs text-white/80">
+                    {card.description}
                 </CardDescription>
             </CardHeader>
 
-            
             <CardContent className="p-0">
                 {/* Header */}
-                 <div className="grid grid-cols-[1.4fr_repeat(3,1fr)] border-b px-4 py-3 text-xl font-bold">
+                <div className="grid grid-cols-[1.4fr_repeat(3,1fr)] items-center border-b border-sb-divider px-4 py-3">
                     <div />
 
                     {card.players.map((player) => {
                       const playerStyle = getPlayerStyle(player.player);
 
                       return (
-                        <div
-                          key={player.player}
-                          className={`
-                           px-2 py-3 text-center
-                            ${playerStyle.text}
-
-                          `}
-                        >
-                          {player.player}
+                        <div key={player.player} className="flex justify-center px-1">
+                          <span
+                            className={`rounded-xs px-2 py-1 text-sm font-bold ${playerStyle.chip}`}
+                          >
+                            {player.player}
+                          </span>
                         </div>
                       );
-                      })}
-                  </div>
+                    })}
+                </div>
 
                 {METRICS.map((metric) => (
                 <div
                     key={metric.label}
-                    className={`grid grid-cols-[1.4fr_repeat(3,1fr)] border-b px-4 py-3 text-lg last:border-b-0 ${
+                    className={`grid grid-cols-[1.4fr_repeat(3,1fr)] border-b border-sb-divider px-4 py-3 last:border-b-0 ${
                         metric.className ?? "text-lg"
                     }`}
                 >
-                    <div className="font-bold">
+                    <div className="flex items-center text-sm font-medium text-sb-grey-text">
                     {metric.label}
                     </div>
 
-                    {card.players.map((player) => {
-                      const playerStyle = getPlayerStyle(player.player);
-
-                      return (
+                    {card.players.map((player) => (
                         <div
                           key={`${metric.label}-${player.player}`}
-                          className={`
-                            flex items-center justify-center
-                            px-2 py-3 text-center font-semibold
-                            ${playerStyle.text}
-                  
-                          `}
+                          className={`flex items-center justify-center px-2 py-1 text-center font-bold tabular-nums ${
+                            metric.getValueClassName?.(player) ?? "text-sb-ink"
+                          }`}
                         >
                           {metric.getValue(player)}
                         </div>
-                      );
-                    })}
+                    ))}
                   </div>
         ))}
 

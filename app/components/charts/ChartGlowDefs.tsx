@@ -9,8 +9,8 @@ const ChartGlowDefs = () => {
                 width="200%"
                 height="200%"
             >
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feFlood floodColor="var(--color-shawry)" floodOpacity="0.9" />
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feFlood floodColor="var(--color-shawry)" floodOpacity="0.35" />
                 <feComposite in2="blur" operator="in" />
                 <feMerge>
                 <feMergeNode />
@@ -26,8 +26,8 @@ const ChartGlowDefs = () => {
                 width="200%"
                 height="200%"
             >
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feFlood floodColor="var(--color-jp)" floodOpacity="0.9" />
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feFlood floodColor="var(--color-jp)" floodOpacity="0.35" />
                 <feComposite in2="blur" operator="in" />
                 <feMerge>
                 <feMergeNode />
@@ -42,8 +42,8 @@ const ChartGlowDefs = () => {
                 width="200%"
                 height="200%"
             >
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feFlood floodColor="var(--color-shaz)" floodOpacity="0.9" />
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feFlood floodColor="var(--color-shaz)" floodOpacity="0.35" />
                 <feComposite in2="blur" operator="in" />
                 <feMerge>
                 <feMergeNode />

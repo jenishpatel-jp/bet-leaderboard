@@ -103,18 +103,18 @@ function useIsDesktop() {
     const isDesktop = useIsDesktop();
 
     return (
-        <Card className="lg:w-3/4 bg-background border-2 p-2 m-2">
-        <CardHeader>
-            <CardTitle className="text-white">
+        <Card className="w-full lg:w-3/4 m-2 gap-0 rounded-sm border-0 bg-card p-0 shadow-sb-card ring-0">
+        <CardHeader className="rounded-t-sm bg-(image:--sb-grad-header) px-4 py-3 text-white">
+            <CardTitle className="text-sm font-bold text-white">
             Account Balance by Round
             </CardTitle>
 
-            <CardDescription>
+            <CardDescription className="text-xs text-white/80">
             Sportsbet account balance after each AFL round
             </CardDescription>
         </CardHeader>
 
-        <CardContent>
+        <CardContent className="p-4">
             <ChartContainer
             config={chartConfig}
             className="min-h-100 w-full"
@@ -129,7 +129,7 @@ function useIsDesktop() {
                 left: 12,
                 }}
             >
-                <CartesianGrid vertical={false} />
+                <CartesianGrid vertical={false} stroke="var(--sb-divider)" />
                 <ChartGlowDefs />
 
                 <XAxis
@@ -140,8 +140,8 @@ function useIsDesktop() {
                 minTickGap={16}
                 tickFormatter={formatRoundLabel}
                 tick={{
-                    fill: "white",
-                    fontSize: 12,
+                    fill: "var(--sb-grey-text)",
+                    fontSize: 11,
                 }}
                 />
 
@@ -153,8 +153,8 @@ function useIsDesktop() {
                     formatCurrency(Number(value))
                 }
                 tick={{
-                    fill: "white",
-                    fontSize: 12,
+                    fill: "var(--sb-grey-text)",
+                    fontSize: 11,
                 }}
                 />
 
@@ -164,7 +164,7 @@ function useIsDesktop() {
                     <ChartTooltipContent
                     hideLabel
                     formatter={(value) => (
-                        <span className="text-white font-medium">
+                        <span className="font-bold text-foreground">
                         {formatCurrency(Number(value))}
                         </span>
                     )}
@@ -174,17 +174,16 @@ function useIsDesktop() {
 
                 <Bar
                     dataKey="balance"
-                    fill="var(--chart-1)"
-                    radius={[8, 8, 0, 0]}
-                    filter="url(#shawryGlow)"
+                    fill="var(--color-balance)"
+                    radius={[4, 4, 0, 0]}
                     >
                     {isDesktop && (
                         <LabelList
                         dataKey="balance"
                         position="top"
                         offset={12}
-                        className="fill-white"
-                        fontSize={12}
+                        className="fill-sb-ink font-bold"
+                        fontSize={11}
                         />
                 )}
                 </Bar>
