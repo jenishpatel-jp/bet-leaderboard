@@ -34,6 +34,7 @@ export const description = "Aggregated betting profit by AFL round";
 
 type LineGraphProps = {
   chartData: RoundProfitData[];
+  year: number;
 };
 
 const chartConfig = {
@@ -77,13 +78,13 @@ function formatRoundLabel(value: string): string {
   }
 }
 
-const LineGraph = ({ chartData }: LineGraphProps) => {
+const LineGraph = ({ chartData, year }: LineGraphProps) => {
     return (
         <Card className="w-full lg:w-3/4 m-2 gap-0 rounded-sm border-0 bg-card p-0 shadow-sb-card ring-0">
 
             <CardHeader className="rounded-t-sm bg-(image:--sb-grad-header) px-4 py-3 text-white">
                 <CardTitle className="text-sm font-bold text-white">Aggregated profit by round</CardTitle>
-                <CardDescription className="text-xs text-white/80">Running betting profit throughout the 2026 AFL season</CardDescription>
+                <CardDescription className="text-xs text-white/80">Running betting profit throughout the {year} AFL season</CardDescription>
             </CardHeader>
 
             <CardContent className="p-4">

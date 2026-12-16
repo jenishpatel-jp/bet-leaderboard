@@ -23,6 +23,9 @@
   --color-sb-yellow: var(--sb-yellow);
   --color-sb-amber: var(--sb-amber);
   --color-sb-green: var(--sb-green);
+  --color-sb-green-text: var(--sb-green-text);
+  --color-sb-green-tint: var(--sb-green-tint);
+  --color-sb-red-tint: var(--sb-red-tint);
   --color-sb-red: var(--sb-red);
   --color-sb-ink: var(--sb-ink);
   --color-sb-grey-text: var(--sb-grey-text);
@@ -91,6 +94,9 @@
   --sb-yellow: #FAD701;
   --sb-amber: #FAA71C;
   --sb-green: #4AA331;
+  --sb-green-text: #2F7A1F; /* darker green that passes contrast as text */
+  --sb-green-tint: #E6F2E2;
+  --sb-red-tint: #FBE9E8;
   --sb-red: #B92722;
   --sb-ink: #111111;
   --sb-grey-text: #686B70;

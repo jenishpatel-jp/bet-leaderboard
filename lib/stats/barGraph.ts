@@ -3,8 +3,10 @@ import { TransactionType } from "@/lib/generated/prisma/client";
 
 import {
   getRoundIndex,
+  getSeasonEnd,
+  isBeforeSeason,
   ROUND_LABELS,
-  ROUND_ZERO_START,
+  type Season,
 } from "@/lib/stats/rounds";
 
 export type BarGraphData = {
@@ -40,11 +42,20 @@ const getPlayerKey = (
   }
 };
 
-export async function getBarGraphData(): Promise<
-  BarGraphData[]
-> {
+export async function getBarGraphData(
+  season: Season
+): Promise<BarGraphData[]> {
+  /*
+   * Everything up to the end of this season: earlier transactions
+   * make up the balance carried into the season.
+   */
   const transactions =
     await prisma.betTransaction.findMany({
+      where: {
+        time: {
+          lt: new Date(getSeasonEnd(season)),
+        },
+      },
       select: {
         time: true,
         type: true,
@@ -84,32 +95,19 @@ export async function getBarGraphData(): Promise<
   const roundBalanceChanges = ROUND_LABELS.map(() => 0);
 
   /*
-   * Deposits made before Round 0 become the starting
-   * account balance.
+   * Everything before Round 0 (deposits, and any earlier
+   * season's bets) becomes the opening account balance.
    */
   let openingBalance = 0;
-  let latestRoundIndex = 0;
+  let latestRoundIndex = -1;
 
   for (const transaction of transactions) {
-    const transactionDate = Date.UTC(
-      transaction.time.getUTCFullYear(),
-      transaction.time.getUTCMonth(),
-      transaction.time.getUTCDate()
-    );
-
-    /*
-     * Include deposits made before Round 0 in the
-     * opening account balance.
-     */
-    if (
-      transactionDate < ROUND_ZERO_START &&
-      transaction.type === TransactionType.DEPOSIT
-    ) {
+    if (isBeforeSeason(transaction.time, season)) {
       openingBalance += transaction.amount;
       continue;
     }
 
-    const roundIndex = getRoundIndex(transaction.time);
+    const roundIndex = getRoundIndex(transaction.time, season);
 
     if (roundIndex === null) {
       continue;
@@ -171,10 +169,10 @@ export async function getBarGraphData(): Promise<
     });
 }
 
-export async function getBalanceBarGraphData(): Promise<
-  BalanceBarGraphData[]
-> {
-  const data = await getBarGraphData();
+export async function getBalanceBarGraphData(
+  season: Season
+): Promise<BalanceBarGraphData[]> {
+  const data = await getBarGraphData(season);
 
   return data.map((round) => ({
     round: round.round,

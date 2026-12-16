@@ -1,6 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { TransactionType } from "@/lib/generated/prisma/client";
-import { getRoundIndex } from "@/lib/stats/rounds";
+import {
+  getRoundIndex,
+  getSeasonTimeRange,
+  type Season,
+} from "@/lib/stats/rounds";
 
 export type PlayerCardStats = {
   player: string;
@@ -172,7 +176,8 @@ function calculateCardStats(
   groupedBets: GroupedBet[],
   playerNames: string[],
   startRound: number,
-  endRound: number
+  endRound: number,
+  season: Season
 ): PlayerCardStats[] {
   const statsByPlayer = createEmptyPlayerStats(playerNames);
 
@@ -189,7 +194,7 @@ function calculateCardStats(
       continue;
     }
 
-    const roundIndex = getRoundIndex(stakeTransaction.time);
+    const roundIndex = getRoundIndex(stakeTransaction.time, season);
 
     if (
       roundIndex === null ||
@@ -268,7 +273,8 @@ function calculateCardStats(
 }
 
 export async function getBettingCardData(
-  playerOrder: string[]
+  playerOrder: string[],
+  season: Season
 ): Promise<BettingCardData[]> {
   const transactions = await prisma.betTransaction.findMany({
     where: {
@@ -278,6 +284,7 @@ export async function getBettingCardData(
       type: {
         not: TransactionType.DEPOSIT,
       },
+      time: getSeasonTimeRange(season),
     },
     select: {
       betId: true,
@@ -306,7 +313,8 @@ export async function getBettingCardData(
       groupedBets,
       playerOrder,
       card.startRound,
-      card.endRound
+      card.endRound,
+      season
     ),
   }));
 }
